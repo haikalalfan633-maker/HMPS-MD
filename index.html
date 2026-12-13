@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website resmi HMPS Manajemen Dakwah UIN Sunan Kalijaga. Informasi program kerja, laporan kegiatan, dan transparansi organisasi.">
+  <title>HMPS Manajemen Dakwah | UIN Sunan Kalijaga</title>
+  <style>
+    :root{--green:#15583c;--green2:#0d3f2b;--gold:#b69b43;--cream:#f7f8f4;--ink:#1d2b24;--muted:#65736b;--line:#e4e9e3}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green);line-height:1.2}.brand img{width:54px;height:54px;object-fit:contain}.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+    .links{display:flex;gap:22px;align-items:center;font-size:13px;font-weight:650;color:#46564c}.links a:hover{color:var(--green)}.menu{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--green);font-weight:700}
+    .hero{background:radial-gradient(circle at 85% 20%,rgba(182,155,67,.17),transparent 26%),linear-gradient(135deg,#f5f8f4,#fff 62%);padding:86px 0 78px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);background:#eaf2ec;border:1px solid #d8e7dc;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.045em;margin:20px 0;color:var(--green2)}h1 span{color:var(--gold)}.hero p{max-width:610px;color:#5c6a61;font-size:17px;margin:0 0 28px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;font-weight:750;font-size:14px;border:1px solid var(--green)}.primary{background:var(--green);color:white}.secondary{color:var(--green);background:white}.hero-mark{display:flex;align-items:center;justify-content:center;position:relative}.hero-mark:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#e8efe9}.hero-mark img{position:relative;width:min(300px,80%);filter:drop-shadow(0 18px 22px rgba(22,60,40,.12))}
+    section{padding:76px 0}.section-head{max-width:680px;margin-bottom:32px}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:850}.section-head h2{font-size:clamp(27px,3.5vw,39px);line-height:1.2;color:var(--green2);margin:8px 0 10px;letter-spacing:-.03em}.section-head p{color:var(--muted);margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-25px;position:relative}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 12px 30px rgba(20,50,30,.05)}.stat strong{display:block;color:var(--green);font-size:28px}.stat span{font-size:13px;color:var(--muted)}
+    .soft{background:var(--cream)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{border:1px solid var(--line);border-radius:16px;padding:23px;background:white;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(20,50,30,.07)}.icon{width:42px;height:42px;border-radius:12px;background:#edf4ee;color:var(--green);display:grid;place-items:center;font-size:20px;margin-bottom:16px}.card h3{margin:0 0 7px;color:var(--green2);font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;margin-top:16px;padding:5px 9px;border-radius:99px;background:#f5f1e3;color:#806a24;font-size:11px;font-weight:800}
+    .finance{display:grid;grid-template-columns:1fr 1fr;gap:20px}.finance-box{border-radius:18px;padding:26px;border:1px solid var(--line);background:white}.finance-box h3{margin:0 0 5px;color:var(--green2)}.finance-box p{margin:0;color:var(--muted);font-size:13px}.empty{margin-top:22px;padding:18px;background:#f7f8f4;border-radius:12px;color:#65736b;font-size:13px}.note{font-size:12px;color:var(--muted);margin-top:14px}
+    .cta{background:var(--green2);color:white;border-radius:20px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0 0 8px;font-size:28px}.cta p{margin:0;color:#d5e2d9}.cta .btn{background:white;color:var(--green2);border-color:white;white-space:nowrap}
+    footer{background:#0b3021;color:#dce8df;padding:35px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot-brand{display:flex;align-items:center;gap:12px}.foot img{width:45px;height:45px;object-fit:contain;background:white;border-radius:50%}.foot small{display:block;color:#b5c9bc}.copyright{font-size:12px;color:#b5c9bc}
+    @media(max-width:850px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:white;padding:18px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-grid{grid-template-columns:1fr;text-align:center;gap:30px}.hero p{margin-left:auto;margin-right:auto}.actions{justify-content:center}.hero-mark{grid-row:1}.hero-mark:before{width:250px;height:250px}.hero-mark img{width:210px}.stats{margin-top:20px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.wrap{width:min(100% - 30px,1120px)}.nav{height:70px}.brand img{width:46px;height:46px}.brand{font-size:13px}.brand small{font-size:9px}.links{top:70px}.hero{padding:55px 0}.hero p{font-size:15px}.stats,.cards,.finance{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:17px}.stat strong{font-size:24px}section{padding:58px 0}.cta,.foot{flex-direction:column;align-items:flex-start}.cta{padding:27px}.cta h2{font-size:24px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#beranda"><img src="assets/logo-hmps-md.png" alt="Logo HMPS Manajemen Dakwah"><span>HMPS MANAJEMEN DAKWAH<small>UIN SUNAN KALIJAGA</small></span></a>
+    <nav class="links" id="navLinks">
+      <a href="#tentang">Tentang</a><a href="#program">Program Kerja</a><a href="#keuangan">Transparansi</a><a href="#laporan">Laporan</a><a href="#aspirasi">Aspirasi</a>
+    </nav>
+    <button class="menu" id="menuBtn" aria-label="Buka menu">Menu ☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="beranda">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Ruang informasi dan kolaborasi mahasiswa</span>
+        <h1>Bersama membangun <span>Manajemen Dakwah.</span></h1>
+        <p>Website resmi HMPS Manajemen Dakwah UIN Sunan Kalijaga sebagai ruang informasi program kerja, laporan kegiatan, transparansi anggaran, dan aspirasi mahasiswa.</p>
+        <div class="actions"><a class="btn primary" href="#program">Jelajahi Program Kerja</a><a class="btn secondary" href="#keuangan">Lihat Transparansi</a></div>
+      </div>
+      <div class="hero-mark"><img src="assets/logo-hmps-md.png" alt="Logo HMPS MD"></div>
+    </div>
+  </section>
+
+  <div class="wrap stats">
+    <div class="stat"><strong>Program Kerja</strong><span>Informasi agenda dan progres setiap divisi</span></div>
+    <div class="stat"><strong>Terbuka</strong><span>Ringkasan pemasukan dan pengeluaran organisasi</span></div>
+    <div class="stat"><strong>Terhubung</strong><span>Ruang aspirasi dan komunikasi mahasiswa</span></div>
+  </div>
+
+  <section id="tentang">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Tentang organisasi</span><h2>Organisasi yang dekat, terbuka, dan bertanggung jawab.</h2><p>HMPS Manajemen Dakwah menjadi ruang berhimpun, bertumbuh, dan mengembangkan potensi mahasiswa melalui pengelolaan organisasi serta aktualisasi keilmuan Manajemen Dakwah.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">◎</div><h3>Profil HMPS</h3><p>Sejarah, arah gerak, dan identitas Himpunan Mahasiswa Program Studi Manajemen Dakwah.</p></article>
+        <article class="card"><div class="icon">◇</div><h3>Visi dan Misi</h3><p>Landasan dan tujuan organisasi sebagai pedoman pelaksanaan kepengurusan.</p></article>
+        <article class="card"><div class="icon">▦</div><h3>Struktur Pengurus</h3><p>Informasi pengurus, divisi, serta pembagian tanggung jawab organisasi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="program">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Kinerja organisasi</span><h2>Program kerja dan perkembangannya.</h2><p>Mahasiswa dapat memantau rencana, pelaksanaan, dan hasil program kerja setiap divisi. Data program akan ditampilkan setelah dimasukkan oleh pengurus.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">✦</div><h3>Pengembangan SDM</h3><p>Program pengembangan kapasitas, kaderisasi, dan penguatan internal mahasiswa.</p><span class="tag">Daftar program menyusul</span></article>
+        <article class="card"><div class="icon">▤</div><h3>Intelektual dan Keilmuan</h3><p>Ruang diskusi, pengkajian, dan pengembangan keilmuan Manajemen Dakwah.</p><span class="tag">Daftar program menyusul</span></article>
+        <article class="card"><div class="icon">↗</div><h3>Aspirasi dan Advokasi</h3><p>Penyaluran aspirasi serta tindak lanjut kebutuhan mahasiswa program studi.</p><span class="tag">Daftar program menyusul</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="keuangan">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Akuntabilitas</span><h2>Transparansi anggaran organisasi.</h2><p>Informasi keuangan disajikan berdasarkan pencatatan dan laporan yang telah diverifikasi oleh pengurus yang berwenang.</p></div>
+      <div class="finance">
+        <div class="finance-box"><h3>Ringkasan Keuangan</h3><p>Periode laporan: belum ditentukan</p><div class="empty">Belum ada data keuangan yang dipublikasikan. Angka akan ditampilkan setelah laporan resmi dimasukkan dan diverifikasi.</div></div>
+        <div class="finance-box"><h3>Rincian Transaksi</h3><p>Pemasukan, pengeluaran, dan bukti transaksi</p><div class="empty">Belum ada transaksi untuk ditampilkan. Setiap transaksi nantinya dilengkapi tanggal, keterangan, nominal, kategori, dan bukti pendukung yang layak dipublikasikan.</div></div>
+      </div>
+      <p class="note">Catatan: tampilan ini merupakan purwarupa. Tidak ada angka keuangan contoh yang disajikan sebagai data nyata.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="laporan">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Dokumentasi dan evaluasi</span><h2>Laporan kegiatan dan arsip organisasi.</h2><p>Publikasi laporan kegiatan membantu mahasiswa mengetahui hasil program sekaligus menjadi arsip yang dapat diteruskan ke kepengurusan berikutnya.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">▧</div><h3>Laporan Kegiatan</h3><p>Rencana, realisasi, hasil, evaluasi, dan dokumentasi kegiatan.</p></article>
+        <article class="card"><div class="icon">▣</div><h3>Laporan Pertanggungjawaban</h3><p>Dokumen pertanggungjawaban program kerja dan penggunaan anggaran.</p></article>
+        <article class="card"><div class="icon">⌂</div><h3>Arsip Kepengurusan</h3><p>Dokumen penting organisasi yang dikelola secara berkelanjutan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="aspirasi">
+    <div class="wrap"><div class="cta"><div><h2>Punya gagasan atau aspirasi?</h2><p>Ruang partisipasi mahasiswa akan menjadi bagian dari pengembangan website ini.</p></div><a class="btn" href="mailto:">Hubungi HMPS</a></div></div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><div class="foot-brand"><img src="assets/logo-hmps-md.png" alt=""><div><strong>HMPS Manajemen Dakwah</strong><small>UIN Sunan Kalijaga</small></div></div><div class="copyright">Website resmi organisasi · Purwarupa awal</div></div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
