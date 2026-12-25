@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin HMPS MD</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -42,55 +43,82 @@
       font-weight: bold;
     }
 
-    button:hover {
-      background: #23684e;
-    }
-
     #pesan {
       text-align: center;
       font-weight: bold;
+    }
+
+    #formAdmin {
+      display: none;
     }
   </style>
 </head>
 
 <body>
   <div class="container">
+
     <h1>Admin HMPS MD</h1>
-    <p>Formulir input program kerja</p>
 
-    <form id="formProgram">
-      <label>Nama Program Kerja</label>
-      <input type="text" id="nama_program" required>
+    <!-- FORM LOGIN -->
+    <div id="loginArea">
+      <h3>Login Pengurus</h3>
 
-      <label>Divisi</label>
-      <input type="text" id="divisi" required>
+      <form id="formLogin">
+        <label>Email</label>
+        <input type="email" id="email" required>
 
-      <label>Deskripsi</label>
-      <textarea id="deskripsi" required></textarea>
+        <label>Password</label>
+        <input type="password" id="password" required>
 
-      <label>Tujuan</label>
-      <textarea id="tujuan"></textarea>
+        <button type="submit">Login</button>
+      </form>
+    </div>
 
-      <label>Tanggal Pelaksanaan</label>
-      <input type="date" id="tanggal">
+    <!-- FORM INPUT PROGRAM -->
+    <div id="formAdmin">
 
-      <label>Anggaran (Rp)</label>
-      <input type="number" id="anggaran" min="0">
+      <p>Formulir input program kerja</p>
 
-      <label>Status</label>
-      <select id="status">
-        <option value="Perencanaan">Perencanaan</option>
-        <option value="Berjalan">Berjalan</option>
-        <option value="Selesai">Selesai</option>
-      </select>
+      <button type="button" id="logout">Logout</button>
 
-      <button type="submit">Simpan Program Kerja</button>
-    </form>
+      <form id="formProgram">
+
+        <label>Nama Program Kerja</label>
+        <input type="text" id="nama_program" required>
+
+        <label>Divisi</label>
+        <input type="text" id="divisi" required>
+
+        <label>Deskripsi</label>
+        <textarea id="deskripsi" required></textarea>
+
+        <label>Tujuan</label>
+        <textarea id="tujuan"></textarea>
+
+        <label>Tanggal Pelaksanaan</label>
+        <input type="date" id="tanggal">
+
+        <label>Anggaran (Rp)</label>
+        <input type="number" id="anggaran" min="0">
+
+        <label>Status</label>
+        <select id="status">
+          <option value="Perencanaan">Perencanaan</option>
+          <option value="Berjalan">Berjalan</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+
+        <button type="submit">Simpan Program Kerja</button>
+
+      </form>
+    </div>
 
     <p id="pesan"></p>
+
   </div>
 
   <script type="module">
+
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
     const supabase = createClient(
@@ -98,10 +126,83 @@
       'sb_publishable_sALj_r9zNTglIVBjd41ZLg_0FLS43p2'
     );
 
-    const form = document.getElementById('formProgram');
+    const loginArea = document.getElementById('loginArea');
+    const formAdmin = document.getElementById('formAdmin');
+    const formLogin = document.getElementById('formLogin');
+    const formProgram = document.getElementById('formProgram');
     const pesan = document.getElementById('pesan');
 
-    form.addEventListener('submit', async (event) => {
+    // Memeriksa apakah akun merupakan admin
+    async function periksaAdmin(user) {
+
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', user.id)
+        .maybeSingle();
+
+      if (error || !data) {
+        await supabase.auth.signOut();
+
+        loginArea.style.display = 'block';
+        formAdmin.style.display = 'none';
+
+        pesan.textContent = 'Akun ini tidak memiliki akses admin.';
+        return;
+      }
+
+      loginArea.style.display = 'none';
+      formAdmin.style.display = 'block';
+      pesan.textContent = 'Login berhasil. Selamat bekerja!';
+    }
+
+    // Memeriksa sesi login sebelumnya
+    const { data: sessionData } = await supabase.auth.getSession();
+
+    if (sessionData.session) {
+      await periksaAdmin(sessionData.session.user);
+    }
+
+    // Proses login
+    formLogin.addEventListener('submit', async (event) => {
+
+      event.preventDefault();
+
+      pesan.textContent = 'Memeriksa akun...';
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        pesan.textContent = 'Login gagal: ' + error.message;
+        return;
+      }
+
+      await periksaAdmin(data.user);
+    });
+
+    // Proses logout
+    document.getElementById('logout').addEventListener('click', async () => {
+
+      await supabase.auth.signOut();
+
+      loginArea.style.display = 'block';
+      formAdmin.style.display = 'none';
+
+      formLogin.reset();
+      formProgram.reset();
+
+      pesan.textContent = 'Kamu sudah logout.';
+    });
+
+    // Menyimpan program kerja
+    formProgram.addEventListener('submit', async (event) => {
+
       event.preventDefault();
 
       pesan.textContent = 'Menyimpan data...';
@@ -128,8 +229,12 @@
       }
 
       pesan.textContent = 'Program kerja berhasil disimpan!';
-      form.reset();
+
+      formProgram.reset();
+
     });
+
   </script>
+
 </body>
 </html>
