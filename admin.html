@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin HMPS MD</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f5;
+      margin: 0;
+      padding: 30px 15px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    h1 {
+      color: #174b38;
+      text-align: center;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+    }
+
+    button {
+      background: #174b38;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #23684e;
+    }
+
+    #pesan {
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Admin HMPS MD</h1>
+    <p>Formulir input program kerja</p>
+
+    <form id="formProgram">
+      <label>Nama Program Kerja</label>
+      <input type="text" id="nama_program" required>
+
+      <label>Divisi</label>
+      <input type="text" id="divisi" required>
+
+      <label>Deskripsi</label>
+      <textarea id="deskripsi" required></textarea>
+
+      <label>Tujuan</label>
+      <textarea id="tujuan"></textarea>
+
+      <label>Tanggal Pelaksanaan</label>
+      <input type="date" id="tanggal">
+
+      <label>Anggaran (Rp)</label>
+      <input type="number" id="anggaran" min="0">
+
+      <label>Status</label>
+      <select id="status">
+        <option value="Perencanaan">Perencanaan</option>
+        <option value="Berjalan">Berjalan</option>
+        <option value="Selesai">Selesai</option>
+      </select>
+
+      <button type="submit">Simpan Program Kerja</button>
+    </form>
+
+    <p id="pesan"></p>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const supabase = createClient(
+      'https://rjuymuchxcwspsdqczbi.supabase.co',
+      'sb_publishable_sALj_r9zNTglIVBjd41ZLg_0FLS43p2'
+    );
+
+    const form = document.getElementById('formProgram');
+    const pesan = document.getElementById('pesan');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      pesan.textContent = 'Menyimpan data...';
+
+      const program = {
+        nama_program: document.getElementById('nama_program').value,
+        divisi: document.getElementById('divisi').value,
+        deskripsi: document.getElementById('deskripsi').value,
+        tujuan: document.getElementById('tujuan').value,
+        tanggal: document.getElementById('tanggal').value || null,
+        anggaran: document.getElementById('anggaran').value
+          ? Number(document.getElementById('anggaran').value)
+          : null,
+        status: document.getElementById('status').value
+      };
+
+      const { error } = await supabase
+        .from('program_kerja')
+        .insert([program]);
+
+      if (error) {
+        pesan.textContent = 'Gagal menyimpan: ' + error.message;
+        return;
+      }
+
+      pesan.textContent = 'Program kerja berhasil disimpan!';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
