@@ -7,3 +7,16 @@ export const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+// Tes koneksi Supabase
+supabase
+  .from('program_kerja')
+  .select('*')
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      console.error('Koneksi database gagal:', error.message);
+    } else {
+      console.log('Koneksi Supabase berhasil!');
+      console.log('Data:', data);
+    }
+  });
