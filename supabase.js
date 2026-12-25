@@ -17,9 +17,11 @@ async function tampilkanProgramKerja() {
   const { data, error } = await supabase
     .from('program_kerja')
     .select('*')
-    .order('created_at', { ascending: false });
+  .order('created_at', { ascending: false });
 
-  if (error) {
+console.log('DATA SUPABASE:', data);
+
+if (error) {
     console.error('Gagal memuat program kerja:', error.message);
     wadah.innerHTML = '<p>Gagal memuat program kerja.</p>';
     return;
