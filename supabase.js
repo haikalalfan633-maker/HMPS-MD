@@ -7,16 +7,42 @@ export const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
-// Tes koneksi Supabase
-supabase
-  .from('program_kerja')
-  .select('*')
-  .limit(1)
-  .then(({ data, error }) => {
-    if (error) {
-      console.error('Koneksi database gagal:', error.message);
-    } else {
-      console.log('Koneksi Supabase berhasil!');
-      console.log('Data:', data);
-    }
-  });
+
+// Menampilkan program kerja dari database
+async function tampilkanProgramKerja() {
+  const wadah = document.getElementById('programList');
+
+  if (!wadah) return;
+
+  const { data, error } = await supabase
+    .from('program_kerja')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Gagal memuat program kerja:', error.message);
+    wadah.innerHTML = '<p>Gagal memuat program kerja.</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    wadah.innerHTML = '<p>Belum ada program kerja yang dipublikasikan.</p>';
+    return;
+  }
+
+  wadah.innerHTML = data.map(program => `
+    <article class="card">
+      <div class="icon">✦</div>
+      <h3>${program.nama_program ?? 'Tanpa nama'}</h3>
+      <p>${program.deskripsi ?? ''}</p>
+      <span class="tag">${program.divisi ?? 'HMPS MD'}</span>
+      <p>Status: ${program.status ?? 'Belum ditentukan'}</p>
+    </article>
+  `).join('');
+}
+
+// Jalankan fungsi
+tampilkanProgramKerja();
+
+// Tes koneksi
+console.log('Supabase berhasil diinisialisasi.');
